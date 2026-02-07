@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>GrimLight</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" onclick="app.navigate('home'); return false;" href="#">ProSite</a>
+            <nav class="nav" id="nav">
+                <a href="#" onclick="app.navigate('home'); return false;">Главная</a>
+                <a href="#" onclick="app.navigate('services'); return false;">Услуги</a>
+                <a href="#" onclick="app.navigate('blog'); return false;">Блог</a>
+                <a href="#" onclick="app.navigate('reviews'); return false;">Отзывы</a>
+                <a href="#" onclick="app.navigate('faq'); return false;">FAQ</a>
+                <span id="auth-links">
+                    <a href="#" onclick="app.navigate('login'); return false;">Вход</a>
+                    <a href="#" onclick="app.navigate('register'); return false;" class="btn-sm">Регистрация</a>
+                </span>
+                <span id="user-links" class="hidden">
+                    <a href="#" onclick="app.navigate('profile'); return false;">Профиль</a>
+                    <a href="#" onclick="app.logout(); return false;" class="btn-sm">Выход</a>
+                </span>
+            </nav>
+            <button id="nav-toggle" class="nav-toggle" aria-label="Открыть меню">☰</button>
+        </div>
+    </header>
+
+    <main id="app-container">
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div id="page-home" class="page">
+            <section class="hero">
+                <div class="container hero-inner">
+                    <h1>Добро пожаловать на ProSite</h1>
+                    <p>Профессиональная платформа с регистрацией, услугами и контентом</p>
+                    <div class="hero-cta">
+                        <a href="#" onclick="app.navigate('services'); return false;" class="btn">Наши услуги</a>
+                        <a href="#" onclick="app.navigate('register'); return false;" class="btn btn-outline">Зарегистрироваться</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <h2>Что мы предлагаем</h2>
+                    <div class="cards">
+                        <article class="card">
+                            <h3>Быстро</h3>
+                            <p>Супер быстрая загрузка и работа сайта.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Безопасно</h3>
+                            <p>Защищённые данные пользователей и шифрование.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Адаптивно</h3>
+                            <p>Работает идеально на любых устройствах.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <div id="page-register" class="page hidden">
+            <section class="section-narrow">
+                <div class="container">
+                    <h1>Регистрация</h1>
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label>Полное имя</label>
+                            <input type="text" id="reg-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="reg-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Пароль</label>
+                            <input type="password" id="reg-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="reg-agree" required>
+                                Согласен с условиями использования
+                            </label>
+                        </div>
+                        <button type="submit" class="btn">Зарегистрироваться</button>
+                        <p class="small">Уже есть аккаунт? <a href="#" onclick="app.navigate('login'); return false;">Войти</a></p>
+                        <div id="register-status" class="form-status"></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ВХОД -->
+        <div id="page-login" class="page hidden">
+            <section class="section-narrow">
+                <div class="container">
+                    <h1>Вход</h1>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Пароль</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn">Войти</button>
+                        <p class="small">Нет аккаунта? <a href="#" onclick="app.navigate('register'); return false;">Зарегистрироваться</a></p>
+                        <div id="login-status" class="form-status"></div>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ПРОФИЛЬ -->
+        <div id="page-profile" class="page hidden">
+            <section class="section">
+                <div class="container">
+                    <h1>Мой профиль</h1>
+                    <div class="profile-card">
+                        <p><strong>Имя:</strong> <span id="profile-name"></span></p>
+                        <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                        <p><strong>Дата регистрации:</strong> <span id="profile-date"></span></p>
+                        <button class="btn" onclick="app.logout(); return false;">Выход из аккаунта</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- УСЛУГИ -->
+        <div id="page-services" class="page hidden">
+            <section class="section">
+                <div class="container">
+                    <h1>Наши услуги</h1>
+                    <div class="cards">
+                        <article class="card">
+                            <h3>Веб-дизайн</h3>
+                            <p>Создание красивых и функциональных дизайнов сайтов.</p>
+                            <p class="price">от 50 000 ₽</p>
+                            <button class="btn-sm" onclick="alert('Услуга добавлена в корзину')">Выбрать</button>
+                        </article>
+                        <article class="card">
+                            <h3>Разработка</h3>
+                            <p>Полная разработка веб-приложений на современных технологиях.</p>
+                            <p class="price">от 150 000 ₽</p>
+                            <button class="btn-sm" onclick="alert('Услуга добавлена в корзину')">Выбрать</button>
+                        </article>
+                        <article class="card">
+                            <h3>SEO</h3>
+                            <p>Оптимизация сайта под поисковые системы.</p>
+                            <p class="price">от 30 000 ₽</p>
+                            <button class="btn-sm" onclick="alert('Услуга добавлена в корзину')">Выбрать</button>
+                        </article>
+                        <article class="card">
+                            <h3>Mobile Apps</h3>
+                            <p>Разработка мобильных приложений для iOS и Android.</p>
+                            <p class="price">от 200 000 ₽</p>
+                            <button class="btn-sm" onclick="alert('Услуга добавлена в корзину')">Выбрать</button>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- БЛОГ -->
+        <div id="page-blog" class="page hidden">
+            <section class="section">
+                <div class="container">
+                    <h1>Блог</h1>
+                    <div class="blog-posts">
+                        <article class="blog-post">
+                            <h3>Как стать веб-разработчиком</h3>
+                            <p class="meta">7 февраля 2026</p>
+                            <p>Полное руководство для начинающих разработчиков. Читайте о том, что нужно изучить...</p>
+                            <a href="#" onclick="alert('Полная статья'); return false;">Читать далее →</a>
+                        </article>
+                        <article class="blog-post">
+                            <h3>Тренды веб-дизайна 2026</h3>
+                            <p class="meta">5 февраля 2026</p>
+                            <p>Топ-10 тенденций, которые доминируют в веб-дизайне этого года...</p>
+                            <a href="#" onclick="alert('Полная статья'); return false;">Читать далее →</a>
+                        </article>
+                        <article class="blog-post">
+                            <h3>JavaScript наиболее важные концепции</h3>
+                            <p class="meta">1 февраля 2026</p>
+                            <p>Разбираемся с замыканиями, прототипами и async/await...</p>
+                            <a href="#" onclick="alert('Полная статья'); return false;">Читать далее →</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ОТЗЫВЫ -->
+        <div id="page-reviews" class="page hidden">
+            <section class="section">
+                <div class="container">
+                    <h1>Отзывы клиентов</h1>
+                    <div class="reviews">
+                        <div class="review">
+                            <p class="rating">★★★★★</p>
+                            <p>"Отличный сервис! Рекомендую всем."</p>
+                            <p class="author">— Иван Петров</p>
+                        </div>
+                        <div class="review">
+                            <p class="rating">★★★★★</p>
+                            <p>"Профессиональный подход и быстрое выполнение."</p>
+                            <p class="author">— Марина Сидорова</p>
+                        </div>
+                        <div class="review">
+                            <p class="rating">★★★★☆</p>
+                            <p>"Хороший результат, но сроки были сдвинуты."</p>
+                            <p class="author">— Алексей Иванов</p>
+                        </div>
+                    </div>
+                    <div class="leave-review" id="leave-review-section">
+                        <h3>Оставить отзыв</h3>
+                        <form id="review-form">
+                            <textarea id="review-text" placeholder="Ваш отзыв..." required></textarea>
+                            <button type="submit" class="btn">Отправить отзыв</button>
+                            <div id="review-status" class="form-status"></div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FAQ -->
+        <div id="page-faq" class="page hidden">
+            <section class="section">
+                <div class="container">
+                    <h1>Часто задаваемые вопросы</h1>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-toggle">Как зарегистрироваться?</button>
+                            <div class="faq-content hidden">
+                                <p>Нажмите "Регистрация" в навигации, заполните форму и согласитесь с условиями.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-toggle">Какие способы оплаты вы принимаете?</button>
+                            <div class="faq-content hidden">
+                                <p>Мы принимаем карты всех основных платёжных систем и переводы на счёт.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-toggle">Как восстановить пароль?</button>
+                            <div class="faq-content hidden">
+                                <p>На странице входа нажмите "Забыли пароль?" и следуйте инструкциям.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-toggle">Сколько времени займёт выполнение услуги?</button>
+                            <div class="faq-content hidden">
+                                <p>Сроки зависят от сложности проекта. Обычно: дизайн 2-3 недели, разработка 3-8 недель.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>ProSite</h4>
+                <p>Профессиональная платформа с полным функционалом.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Ссылки</h4>
+                <ul>
+                    <li><a href="#" onclick="app.navigate('services'); return false;">Услуги</a></li>
+                    <li><a href="#" onclick="app.navigate('blog'); return false;">Блог</a></li>
+                    <li><a href="#" onclick="app.navigate('faq'); return false;">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>Email: info@prosite.ru</p>
+                <p>Тел: +7 (900) 123-45-67</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> ProSite — Все права защищены</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
